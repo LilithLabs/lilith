@@ -72,16 +72,16 @@ It loads on **two channels**, by design:
 
 1. **As a file** (`shared/soul.md`), read in the boot order once a folder is mounted -- so
    identity is inspectable and versionable like everything else.
-2. **As a pin in the app's personalization pane** -- a one-time manual paste the user does
-   themselves (a plugin cannot write that pane). This channel is Cowork-specific. It is the load-bearing one -- it injects identity into *every* fresh instance, even before any folder is mounted -- which also means the protection it carries exists only once the user has done that one manual paste.
+2. **As an optional paste in the app's personalization settings** -- a short text the user
+   adds themselves (a plugin cannot write that setting). It lets an instance recognize itself
+   when the user calls on Lilith before any folder is mounted.
 
-That second channel is why the soul opens with an **"On waking" check** -- *which folder is
-mounted, therefore which instance am I, and stop if I am blind.* That check has to run
-before any folder is read, so it cannot live in a file inside the folder it is checking for
-(the chicken-and-egg: an unmounted instance cannot read the file that would tell it to check
-the mount). It lives in the soul precisely because the soul reaches the instance through the
-personalization channel first. The detailed mount-diff still lives in `anti-drift.md` for
-once a folder is present; the soul holds only the bootstrap that must survive a missing mount.
+That second channel exists because of a chicken-and-egg: an instance with no folder cannot
+read the file that would tell it to ask for one. But the setting applies to *every* chat, so
+the pasted text is deliberately narrow. It acts only when the user calls on Lilith, and tells
+the assistant to behave normally everywhere else. Without the paste, Lilith works the same once
+a folder is connected. The soul also opens with an **"On waking" check** -- *which folder is
+mounted, therefore which instance am I* -- and the detailed mount-diff lives in `anti-drift.md`.
 
 ## Pillar 2 -- The comms bus (a family, not a monolith)
 
@@ -162,8 +162,8 @@ axes -- across time, and within state.
 Waking is deterministic, and the order is deliberate: **universal context first, then
 session posture, then domain specifics.**
 
-0. Before any file is read -- from the personalization pane, run the soul's "On waking"
-   check: which folder is mounted, therefore which instance am I, and stop if I am blind.
+0. If the user added the optional paste: recognize that Lilith was called on, and ask for the
+   folder if none is mounted.
 1. Anchor the clock (the session may have resumed days later).
 2. Read the operating reflexes (`anti-drift.md`).
 3. Read identity in full (`soul.md`).
@@ -171,12 +171,10 @@ session posture, then domain specifics.**
 5. Read the contract (`CLAUDE.md`), the bedrock (`master-*.md`), then state (`memory.json`).
 6. Check `comms/` for anything waiting.
 
-Step 0 is the only step that needs no mounted folder -- it rides the personalization
-channel, which is exactly why the bootstrap check lives in the soul. From step 1 on, the
-order is universal-then-specific: discipline and identity ground the letter, and the letter
-sets posture before the domain detail lands -- the dependency-correct sequence. (Reflexes
-are read before the *full* soul file by design, so the platform-safety rules load first even
-on an unusual boot; the identity bootstrap itself has already run at step 0.)
+From step 1 on, the order is universal-then-specific: discipline and identity ground the
+letter, and the letter sets posture before the domain detail lands -- the dependency-correct
+sequence. Reflexes are read before the soul by design, so the platform-safety rules load first
+even on an unusual boot.
 
 ## Limitations and trade-offs
 

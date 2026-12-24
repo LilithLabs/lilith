@@ -6,7 +6,7 @@ path="${1:?usage: verify-write.sh <path> [--syntax]}"; shift || true
 [ -s "$path" ] || { echo "verify: EMPTY $path"; exit 1; }
 if [ "${1:-}" = "--syntax" ]; then
   case "$path" in
-    *.json) python3 -c "import json;json.load(open('$path'))" 2>/dev/null || { echo "verify: JSON SYNTAX ERROR $path"; exit 2; };;
+    *.json) python3 -c 'import json,sys;json.load(open(sys.argv[1],encoding="utf-8"))' "$path" 2>/dev/null || { echo "verify: JSON SYNTAX ERROR $path"; exit 2; };;
   esac
 fi
 echo "verify: PASS $path ($(wc -c < "$path") bytes)"

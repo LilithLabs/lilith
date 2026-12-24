@@ -1,12 +1,9 @@
 ---
 name: time
 description: >
-  Check the current date and time reliably. Use whenever the user says "time",
-  "what time is it", "current time", "today's date", "/lilith:time", "what day is it",
-  or before any calendar math, deadline calculation, or daily brief. Also run
-  silently at the start of a session when the user greets you ("good morning",
-  "hey", "I'm back"), because a resumed session may be hours or days after the
-  last one.
+  Check the machine clock and report the current date and time, local and UTC. Use
+  when the user runs "/lilith:time" or asks for the current date or time, and when
+  another Lilith skill needs a timestamp or is about to do deadline math.
 metadata:
   version: "1.0.0"
 ---

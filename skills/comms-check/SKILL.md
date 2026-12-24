@@ -1,9 +1,9 @@
 ---
 name: comms-check
 description: >
-  Scan for messages and items moving between the user's daemons. Use on
-  "comms-check", "any new messages", "what's new", "inbox", "check comms".
-  Degrades cleanly when the user has no projects or no comms yet.
+  Scan the comms/ folders in a Lilith workspace for notes, requests and alerts left
+  between the user's daemons. Use on "/lilith:comms-check", "check comms", or "any
+  messages between my daemons". Does not read email or chat apps.
 metadata:
   version: "1.0.0"
 ---

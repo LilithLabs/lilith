@@ -13,7 +13,8 @@ case "$rp" in /tmp/*|/var/tmp/*|/dev/shm/*) echo "safe-write: refusing system-te
 content="$(cat)"
 if [ -z "$content" ]; then echo "safe-write: refusing empty stdin (exit 3)" >&2; exit 3; fi
 mkdir -p -- "$(dirname -- "$path")" 2>/dev/null || true
-[ -f "$path" ] && cp "$path" "$path.bak"
+had=0
+if [ -f "$path" ]; then cp -- "$path" "$path.bak"; had=1; fi
 if [ "$ascii" = 1 ]; then
   content="$(printf '%s' "$content" | python3 -c '
 import sys
@@ -28,7 +29,7 @@ fi
 printf '%s\n' "$content" > "$path"
 if [ "$syntax" = 1 ]; then
   case "$path" in
-    *.json) python3 -c "import json;json.load(open('$path'))" 2>/dev/null || { echo "safe-write: JSON parse failed; restoring backup (exit 2)" >&2; [ -f "$path.bak" ] && mv "$path.bak" "$path"; exit 2; };;
+    *.json) python3 -c 'import json,sys;json.load(open(sys.argv[1],encoding="utf-8"))' "$path" 2>/dev/null || { if [ "$had" = 1 ]; then mv -- "$path.bak" "$path"; echo "safe-write: JSON parse failed; prior file restored (exit 2)" >&2; else rm -f -- "$path"; echo "safe-write: JSON parse failed; nothing written (exit 2)" >&2; fi; exit 2; };;
   esac
 fi
 echo "safe-write OK: $path ($(wc -c < "$path") bytes)"

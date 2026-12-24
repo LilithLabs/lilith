@@ -35,7 +35,8 @@ actually enforce is a documentation line, not a guarantee; label it honestly.
 
 Run `/lilith:rebirth birth`. It copies the `project-skeleton/` template into a new folder, fills
 the placeholders (name, display name, domain summary, guardrail tier), writes a
-birth-handoff letter so the new instance wakes oriented, and registers the domain. Then
+birth-handoff letter so the new instance wakes oriented. The roster finds it by its files.
+Then
 open a new task, mount that folder plus `shared/`, and run `/lilith:rebirth wake`. The skeleton
 is the contract: a `CLAUDE.md`, a `master-*.md`, a `memory.json`, a `mounts.json`
 (its expected-mount allowlist), and the `comms/` and `rebirth-letters/` folders.

@@ -9,7 +9,7 @@
     {
       "name": "lilith",
       "source": "./",
-      "description": "A local-first AI staff that remembers across sessions and doesn't drift -- a chief of staff coordinating focused daemons, each owning one domain of your life. Runs as a Claude plugin; your files stay on your machine.",
+      "description": "A local-first AI staff that remembers across sessions through plain files you own -- a chief of staff coordinating focused daemons, each owning one domain of your life. Runs as a Claude plugin; your files stay on your machine.",
       "category": "productivity",
       "tags": [
         "local-first",

@@ -1,10 +1,10 @@
 ---
 name: schedule
 description: >
-  Set up recurring or future automated tasks -- a daily brief, a weekly finance
-  check, a reminder. Use on "schedule", "every morning", "each week", "remind
-  me", "run this daily", or when genesis offers proactivity. This is the
-  proactive layer a chatbot cannot offer.
+  Set up a recurring or one-time Lilith task, such as a daily project brief or a
+  weekly check on one project, using the app's own scheduler. Use on
+  "/lilith:schedule", when the user asks Lilith to run a brief or project check on a
+  schedule, or when genesis offers one and the user says yes.
 metadata:
   version: "1.0.0"
 ---

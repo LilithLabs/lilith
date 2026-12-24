@@ -1,12 +1,10 @@
 ---
 name: genesis
 description: >
-  First-run onboarding for a brand-new Lilith. Use when the user says
-  "/lilith:genesis", "set up Lilith", "get started", "onboard me", "set up my staff",
-  or when no Prime root / staff structure exists yet. Scaffolds the Prime root,
-  runs a short persona wizard, creates chosen projects from templates, writes
-  each a birth-handoff letter, and walks the user through bringing the first
-  project to life. Local-first.
+  First-run setup for a new Lilith workspace. Use when the user runs "/lilith:genesis"
+  or asks to set up Lilith or their Lilith staff. Asks a few short setup questions,
+  offers to personalize the assistant, creates the workspace files and a first project
+  from templates, and writes its welcome letter. Everything it creates is a plain file in the folder the user connected.
 metadata:
   version: "1.1.0"
 ---
@@ -41,19 +39,19 @@ and `shared/` (which contains `soul.md`, `rolodex.json`, `canonical-sources.md`,
 `soul.md` lives in `shared/` so every project task can read identity. The user
 personalizes it via the `/lilith:soul` skill (it ships as an active default, not a blank). A solo user's first instance IS Prime.
 
-## Step 2b -- Personalize the soul, then mirror it
+Also copy the plugin's `tools/safe-write.sh` and `tools/verify-write.sh` into
+`shared/tools/`, so the workspace's own rules can reach them without the plugin path.
+
+## Step 2b -- Personalize the soul
 
 `shared/soul.md` ships as a strong, opinionated DEFAULT that is already active -- it
 carries the prime directives, voice, and guardrails out of the box. It is NOT a blank to
 fill from scratch. Invoke the `/lilith:soul` skill now to PERSONALIZE the blanks WITH the
 user -- their Lilith's name and voice, who they are, the people who matter, how they like
-to be helped. They may keep the defaults; they should not gut them.
+to be helped. They may keep the defaults or skip this and come back later.
 
-Then do the one-time MIRROR. A plugin cannot write the Cowork personalization pane for the
-user, so walk them through pasting the soul's "On waking" check and identity into the app's
-personalization/preferences pane themselves. That second channel is what lets identity --
-and the mount-check -- load on every future instance even before any folder is mounted.
-Frame it honestly as a one-time manual step, not something Lilith does automatically.
+That skill also offers an optional paste into the app's personalization settings. Mention
+it once, as optional; Lilith works without it. Do not press.
 
 ## Step 3 -- Persona wizard
 
@@ -62,13 +60,13 @@ Ask two quick, skippable, LOCAL questions (use the question tool):
 Q1 (multi-select): "Which of these are you right now?" -- In school | Employed |
 Self-employed / run a business | Running a household | Retired | Caring for someone.
 
-Q2 (optional): "Roughly your age?" -- under 25 | 25-44 | 45-64 | 65+ (weights only).
+Q2 (optional): "Roughly your age?" -- 18-24 | 25-44 | 45-64 | 65+ (weights only).
 
 Map to catalog rows (everyone: finance + household; in school -> education;
 employed -> career; self-employed -> career + finance; running a household ->
 household; retired -> retirement + transitions; caring -> caregiving; 45-64 ->
 surface retirement + caregiving + transitions; 65+ -> note Health is a later
-module; under 25 -> education + career). Age is a weight; multi-select overrides.
+module; 18-24 -> education + career). Age is a weight; multi-select overrides.
 
 ## Step 4 -- Create the chosen projects (start with ONE)
 
@@ -92,7 +90,12 @@ Then fill `templates/birth-letter.md` and write it as
 `<project>/rebirth-letters/<YYYY-MM-DD-HHMM>-birth.md` (frontmatter `read_at: null`;
 `{{TIMESTAMP}}` fills `written_at`). Before finishing, search the new folder for any
 leftover `{{` and fill it. This is the letter
-`/lilith:rebirth wake` reads when the user opens the project's task.
+`/lilith:rebirth wake` reads when the user opens the project's task. In a solo start there is
+no separate task to wake, so read the letter with the user now, set `read_at`, and move it to
+`rebirth-letters/archive/`; otherwise it would be mistaken later for a session handoff.
+
+Add one empty heading to `master-<project>.md`, under "What this project captures", for each
+item in the catalog row's `Master fields:`.
 
 ## Step 5 -- Consent ritual (before sensitive ingest)
 
@@ -109,7 +112,8 @@ these", read them and populate `master-<project>.md` + `memory.json`. Capture ea
 document's provenance FIRST (filename, size, where it came from) before extracting
 content, so the record survives even if the original is moved or deleted. Apply the
 guardrail: organize, summarize, prepare, remind -- never advise, file, prescribe,
-or execute.
+or execute. Then tell the user what you recorded, which document each fact came from, and
+which file it is now in.
 
 ## Step 7 -- First win
 

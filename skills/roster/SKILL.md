@@ -1,8 +1,9 @@
 ---
 name: roster
 description: >
-  List and manage the user's projects (their staff). Use on "roster", "projects",
-  "who's on the team", "list projects", "add a project", "what projects do I have".
+  List the projects in the user's Lilith workspace. Use on "/lilith:roster", "who's on
+  my Lilith staff", or "list my Lilith projects". To add a project, use
+  "/lilith:rebirth birth".
 metadata:
   version: "1.0.0"
 ---

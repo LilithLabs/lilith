@@ -1,11 +1,9 @@
 ---
 name: tutorial
 description: >
-  Guided, friendly walk-through of Lilith for new (especially non-technical)
-  users. Use when the user says "/lilith:tutorial", "walk me through it", "how do I
-  use this", "teach me", "I'm new", or is stuck on setup -- especially on the
-  step of opening a project in its own Cowork task. Owns the highest-friction
-  onboarding moment.
+  Guided walk-through of Lilith for new users, one step at a time, including how to
+  open a project in its own Cowork task. Use on "/lilith:tutorial", "walk me through
+  Lilith", or when the user is stuck on Lilith setup.
 metadata:
   version: "1.0.0"
 ---
@@ -18,8 +16,8 @@ Do not dump everything at once.
 ## Part 1 -- The idea (60 seconds)
 
 Lilith is a staff, not a chatbot. A Chief of Staff (Prime) coordinates project
-daemons, each owning a domain. She remembers across sessions and watches your
-documents and deadlines. Your files stay in local folders here -- Lilith runs no
+daemons, each owning a domain. She remembers across sessions by keeping notes in
+your folders, and lists your documents and deadlines when you ask or on a schedule you set. Your files stay in local folders here -- Lilith runs no
 cloud of its own (what it reads is processed by the model it runs on, like any AI assistant).
 
 ## Part 2 -- Setup
